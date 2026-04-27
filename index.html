@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심리상담대학원 특화 압축 입시 솔루션</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard Font (Korean) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+    
+    <!-- Cabinet Grotesk Font (English Display) -->
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400&display=swap" rel="stylesheet">
+    
+    <!-- Iconify (Solar Icons) -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'system-ui', 'sans-serif'],
+                        display: ['Cabinet Grotesk', 'Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d', /* Forest Green/Deep Navy substitute */
+                            950: '#052e16', /* Extreme Dark Green */
+                        },
+                        surface: '#FDFBF7', /* Warm Editorial background */
+                    },
+                    backgroundImage: {
+                        'noise': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS & Animations -->
+    <style>
+        body {
+            background-color: theme('colors.surface');
+            color: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        .break-keep-all { word-break: keep-all; }
+        
+        /* Premium Motion Curves */
+        .ease-premium { transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+        .transition-premium { transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(8px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Staggered Delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Double-Bezel Card Architecture */
+        .card-shell {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 6px;
+            border-radius: 2rem;
+            backdrop-filter: blur(20px);
+        }
+        .card-core {
+            background: white;
+            border-radius: calc(2rem - 6px);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 10px 30px -10px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .card-core-dark {
+            background: theme('colors.brand.950');
+            border-radius: calc(2rem - 6px);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            color: white;
+            height: 100%;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* Text Gradient */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, theme('colors.brand.900'), theme('colors.brand.600'));
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-900 selection:text-white">
+
+    <!-- Subtle CSS Noise Texture for Warm Editorial feel -->
+    <div class="fixed inset-0 pointer-events-none z-[100] opacity-[0.025] mix-blend-multiply bg-noise"></div>
+
+    <!-- 1. Navigation (Floating Glass) -->
+    <nav class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div class="pointer-events-auto flex items-center justify-between px-6 py-3 rounded-full backdrop-blur-xl bg-white/70 border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] w-full max-w-5xl">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-brand-900 flex items-center justify-center text-white">
+                    <iconify-icon icon="solar:leaf-bold-duotone" class="text-xl"></iconify-icon>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-brand-950">아카데미아</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#problem" class="hover:text-brand-900 transition-colors">문제점</a>
+                <a href="#solution" class="hover:text-brand-900 transition-colors">솔루션</a>
+                <a href="#pricing" class="hover:text-brand-900 transition-colors">프로그램</a>
+            </div>
+            <a href="#pricing" class="bg-brand-950 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-brand-800 transition-premium flex items-center gap-2 group">
+                시작하기
+                <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section (Split Screen Asymmetric) -->
+    <section class="relative min-h-[95vh] flex items-center pt-32 pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-[13px] font-semibold tracking-wide uppercase mb-8 reveal">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        2027년 전기 입시 모집 마감 임박
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tight leading-[1.15] text-brand-950 mb-8 break-keep-all reveal delay-100">
+                        직장 다니면서도<br/>
+                        <span class="text-gradient">상담대학원 합격,</span><br/>
+                        충분히 가능합니다.
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-[32ch] break-keep-all mb-12 reveal delay-200">
+                        정보도 없고 시간도 없는 당신을 위한 특수대학원 특화 압축 입시 솔루션. 불필요한 시행착오 없이 가장 빠른 길을 안내합니다.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 reveal delay-300">
+                        <a href="#pricing" class="group relative inline-flex items-center justify-center gap-4 bg-brand-950 text-white px-8 py-5 rounded-full text-lg font-medium overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-premium shadow-[0_20px_40px_-15px_rgba(20,83,45,0.4)]">
+                            <span class="relative z-10">컨설팅 패키지 보기</span>
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center relative z-10 transition-transform group-hover:translate-x-1">
+                                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </div>
+                        </a>
+                        <a href="#pricing" class="inline-flex items-center justify-center px-8 py-5 rounded-full text-lg font-medium text-brand-950 bg-white border-2 border-gray-100 hover:border-brand-200 hover:bg-brand-50 transition-premium">
+                            합격 전자책 구매
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual (Asymmetric Float) -->
+                <div class="lg:col-span-5 relative reveal delay-200">
+                    <div class="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&w=1200&q=80" alt="Psychology Books" class="object-cover w-full h-full scale-105 hover:scale-100 transition-transform duration-[2s] ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-950/40 to-transparent mix-blend-multiply"></div>
+                    </div>
+                    
+                    <!-- Floating Stat Card -->
+                    <div class="absolute -bottom-8 -left-8 md:-left-16 card-shell animate-[float_6s_ease-in-out_infinite]">
+                        <div class="card-core px-6 py-5 flex items-center gap-5">
+                            <div class="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center text-brand-700 text-2xl">
+                                <iconify-icon icon="solar:chart-square-bold-duotone"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider font-display">Acceptance Rate</p>
+                                <p class="text-3xl font-bold text-brand-950 font-display">92.4<span class="text-xl text-brand-700">%</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Social Proof Strip (Marquee) -->
+    <section class="py-12 border-y border-black/5 bg-white relative overflow-hidden">
+        <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent z-10"></div>
+        <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+            <p class="text-center text-sm font-medium text-gray-400 uppercase tracking-widest break-keep-all">압축 솔루션을 통한 주요 합격 사례</p>
+        </div>
+
+        <div class="marquee-container opacity-60">
+            <div class="marquee-content gap-16 md:gap-32 items-center text-2xl md:text-3xl font-bold text-gray-300 font-display">
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:buildings-bold-duotone"></iconify-icon> YONSEI UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:buildings-2-bold-duotone"></iconify-icon> KOREA UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:city-bold-duotone"></iconify-icon> HANYANG UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:library-bold-duotone"></iconify-icon> SOGANG UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:buildings-bold-duotone"></iconify-icon> EWHA WOMANS</span>
+            </div>
+            <!-- Duplicate for infinite scroll -->
+            <div class="marquee-content gap-16 md:gap-32 items-center text-2xl md:text-3xl font-bold text-gray-300 font-display" aria-hidden="true">
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:buildings-bold-duotone"></iconify-icon> YONSEI UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:buildings-2-bold-duotone"></iconify-icon> KOREA UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:city-bold-duotone"></iconify-icon> HANYANG UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:library-bold-duotone"></iconify-icon> SOGANG UNIV</span>
+                <span class="flex items-center gap-3"><iconify-icon icon="solar:buildings-bold-duotone"></iconify-icon> EWHA WOMANS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Problem Section (Sticky Sidebar layout) -->
+    <section id="problem" class="py-24 md:py-32 lg:py-40 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                
+                <!-- Sticky Left -->
+                <div class="lg:col-span-5 lg:sticky lg:top-40 reveal">
+                    <div class="inline-block rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium bg-red-50 text-red-600 mb-6">
+                        The Reality
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-brand-950 leading-[1.2] tracking-tight break-keep-all mb-6">
+                        시간은 부족하고,<br>준비할 것은 산더미.
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed break-keep-all">
+                        일반대학원 기준의 방대한 입시 정보 속에서 길을 잃으셨나요? 직장인의 특수대학원 준비는 '선택과 집중'이 생명입니다.
+                    </p>
+                </div>
+
+                <!-- Scrolling Right (Z-Axis Cascade alternative: Stacked Double Bezel) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Card 1 -->
+                    <div class="card-shell reveal delay-100 transform transition-premium hover:-translate-y-2">
+                        <div class="card-core p-8 md:p-10 flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-3xl">
+                                <iconify-icon icon="solar:compass-square-bold-duotone"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-950 mb-3 break-keep-all">어디서부터 시작해야 할지 막막하다</h3>
+                                <p class="text-gray-600 leading-relaxed break-keep-all">심리학 비전공자, 오랜만의 학업 복귀. 무엇을 먼저 공부해야 할지 기초적인 커리큘럼조차 잡히지 않아 불안감만 커집니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="card-shell reveal delay-200 transform transition-premium hover:-translate-y-2">
+                        <div class="card-core p-8 md:p-10 flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-3xl">
+                                <iconify-icon icon="solar:hourglass-line-bold-duotone"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-950 mb-3 break-keep-all">정보를 찾을 시간조차 없다</h3>
+                                <p class="text-gray-600 leading-relaxed break-keep-all">야근과 업무에 치여 퇴근 후 책상에 앉기도 힘든 현실. 흩어진 합격 후기와 학교별 전형을 분석할 물리적 시간이 절대적으로 부족합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="card-shell reveal delay-300 transform transition-premium hover:-translate-y-2">
+                        <div class="card-core p-8 md:p-10 flex flex-col md:flex-row gap-6 items-start">
+                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-3xl">
+                                <iconify-icon icon="solar:users-group-two-rounded-bold-duotone"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-950 mb-3 break-keep-all">혼자 공부하려니 한계가 온다</h3>
+                                <p class="text-gray-600 leading-relaxed break-keep-all">내 자소서가 올바른 방향인지, 내가 요약한 이론이 실제 면접에 나오는 핵심인지 객관적으로 피드백해줄 전문가가 없습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Solution Section (Asymmetrical Bento Grid) -->
+    <section id="solution" class="py-24 md:py-32 lg:py-40 bg-brand-950 text-white relative overflow-hidden rounded-[3rem] md:rounded-[4rem] mx-4 sm:mx-6 lg:mx-8">
+        <!-- Background Glows -->
+        <div class="absolute top-0 left-1/4 w-[40rem] h-[40rem] bg-brand-600/20 rounded-full blur-[100px] pointer-events-none mix-blend-screen"></div>
+        <div class="absolute bottom-0 right-1/4 w-[30rem] h-[30rem] bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none mix-blend-screen"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <div class="inline-block rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium bg-white/10 text-brand-200 border border-white/10 mb-6">
+                    Our Solution
+                </div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight break-keep-all mb-6">
+                    오직 합격에만 집중하세요.<br>나머지는 준비되어 있습니다.
+                </h2>
+                <p class="text-lg text-brand-100/70 leading-relaxed break-keep-all">
+                    특수대학원의 평가 기준은 다릅니다. 학문적 깊이보다 '실무적 잠재력'과 '확고한 진로'를 어필하는 압축 전략을 제공합니다.
+                </p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(250px,auto)]">
+                
+                <!-- Bento 1: Large Span -->
+                <div class="md:col-span-12 lg:col-span-8 card-shell reveal delay-100 group relative overflow-hidden">
+                    <div class="card-core-dark p-10 md:p-12 flex flex-col justify-between h-full relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-white text-3xl mb-8 border border-white/10">
+                            <iconify-icon icon="solar:pen-new-square-bold-duotone"></iconify-icon>
+                        </div>
+                        <div class="max-w-md">
+                            <h3 class="text-3xl font-bold mb-4 break-keep-all text-white">서류 완벽 대비<br><span class="text-brand-300">자소서 & 수학계획서 1:1 첨삭</span></h3>
+                            <p class="text-brand-100/60 leading-relaxed break-keep-all">추상적인 포부는 버리십시오. 현업 경험과 심리상담을 연결하는 날카로운 스토리텔링을 통해 교수진의 눈길을 사로잡는 마스터피스를 함께 작성합니다.</p>
+                        </div>
+                    </div>
+                    <!-- Decorative Graphic -->
+                    <iconify-icon icon="solar:document-text-bold-duotone" class="absolute -right-10 -bottom-10 text-[15rem] text-white/5 transform group-hover:scale-110 group-hover:-rotate-12 transition-premium duration-700"></iconify-icon>
+                </div>
+
+                <!-- Bento 2: Tall Right -->
+                <div class="md:col-span-6 lg:col-span-4 card-shell reveal delay-200">
+                    <div class="card-core-dark p-10 flex flex-col h-full bg-gradient-to-br from-brand-900 to-brand-950">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white text-3xl mb-auto border border-white/10">
+                            <iconify-icon icon="solar:book-bookmark-bold-duotone"></iconify-icon>
+                        </div>
+                        <div class="mt-12">
+                            <h3 class="text-2xl font-bold mb-3 break-keep-all text-white">핵심 압축 자료집 제공</h3>
+                            <p class="text-brand-100/60 leading-relaxed break-keep-all">수백 페이지 전공 서적을 읽을 시간이 없습니다. 빈출 주요이론 요약본과 실제 면접 기출 FAQ로 출퇴근 시간을 활용하세요.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento 3: Wide Bottom -->
+                <div class="md:col-span-6 lg:col-span-5 card-shell reveal delay-300">
+                    <div class="card-core-dark p-10 flex flex-col h-full">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white text-3xl mb-8 border border-white/10">
+                            <iconify-icon icon="solar:map-arrow-up-bold-duotone"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 break-keep-all text-white">학교별 핀셋 큐레이션</h3>
+                            <p class="text-brand-100/60 leading-relaxed break-keep-all">내 직장 위치, 원하는 세부 전공, 현재 스펙을 고려하여 합격 확률이 가장 높은 대학원 리스트와 맞춤형 지원 전략을 도출합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento 4: Stat Card -->
+                <div class="md:col-span-12 lg:col-span-7 card-shell reveal delay-400">
+                    <div class="card-core-dark p-10 flex flex-col md:flex-row items-center justify-between gap-8 h-full bg-brand-900/50">
+                        <div>
+                            <p class="text-brand-300 font-medium mb-2 uppercase tracking-widest text-sm">Time Saved</p>
+                            <h3 class="text-4xl md:text-5xl font-bold font-display text-white leading-none mb-4">80<span class="text-2xl text-brand-100/50">%</span></h3>
+                            <p class="text-brand-100/60 break-keep-all text-sm max-w-[20ch]">혼자 준비할 때보다 정보 탐색 및 시행착오 시간을 획기적으로 단축합니다.</p>
+                        </div>
+                        <div class="w-full md:w-auto flex -space-x-4">
+                            <img src="https://i.pravatar.cc/150?u=a" alt="User" class="w-16 h-16 rounded-full border-4 border-brand-950 object-cover">
+                            <img src="https://i.pravatar.cc/150?u=b" alt="User" class="w-16 h-16 rounded-full border-4 border-brand-950 object-cover">
+                            <img src="https://i.pravatar.cc/150?u=c" alt="User" class="w-16 h-16 rounded-full border-4 border-brand-950 object-cover">
+                            <div class="w-16 h-16 rounded-full border-4 border-brand-950 bg-brand-800 flex items-center justify-center text-xs font-bold text-white">+4k</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Differentiation (Comparative Layout) -->
+    <section class="py-24 md:py-32 lg:py-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-950 leading-[1.2] tracking-tight break-keep-all mb-6">
+                    왜 '특수대학원 압축반'인가요?
+                </h2>
+                <p class="text-lg text-gray-600 leading-relaxed break-keep-all max-w-2xl">
+                    연구자 양성이 목적인 일반대학원과 현장 실무자 양성이 목적인 특수대학원은 준비 방법부터 달라야 합니다.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+                
+                <!-- General Path -->
+                <div class="flex-1 p-10 rounded-[2rem] bg-gray-50 border border-gray-100 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-premium reveal delay-100">
+                    <h3 class="text-xl font-bold text-gray-400 mb-8 border-b border-gray-200 pb-4">일반적인 준비 방식</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <iconify-icon icon="solar:close-circle-bold" class="text-gray-300 text-xl mt-1"></iconify-icon>
+                            <span class="text-gray-500 break-keep-all">전공서적 정독 위주의 비효율적 학습</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <iconify-icon icon="solar:close-circle-bold" class="text-gray-300 text-xl mt-1"></iconify-icon>
+                            <span class="text-gray-500 break-keep-all">불특정 다수를 향한 획일적인 자기소개서</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <iconify-icon icon="solar:close-circle-bold" class="text-gray-300 text-xl mt-1"></iconify-icon>
+                            <span class="text-gray-500 break-keep-all">연구 계획 중심의 학술적 면접 대비</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Our Path (Highlighted) -->
+                <div class="flex-1 card-shell relative reveal delay-200 transform lg:-translate-y-4 shadow-[0_30px_60px_-15px_rgba(20,83,45,0.15)]">
+                    <div class="absolute -top-4 right-8 bg-brand-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg">
+                        Our Way
+                    </div>
+                    <div class="card-core p-10 border-2 border-brand-900/10">
+                        <h3 class="text-2xl font-bold text-brand-950 mb-8 border-b border-brand-100 pb-4">아카데미아 압축 솔루션</h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0 mt-0.5">
+                                    <iconify-icon icon="solar:check-read-bold" class="text-brand-600 text-sm"></iconify-icon>
+                                </div>
+                                <span class="text-brand-950 font-medium break-keep-all">기출 기반 빈출이론 핀셋 요약 학습</span>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0 mt-0.5">
+                                    <iconify-icon icon="solar:check-read-bold" class="text-brand-600 text-sm"></iconify-icon>
+                                </div>
+                                <span class="text-brand-950 font-medium break-keep-all">현업 경력을 상담사의 역량으로 치환하는 자소서</span>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center shrink-0 mt-0.5">
+                                    <iconify-icon icon="solar:check-read-bold" class="text-brand-600 text-sm"></iconify-icon>
+                                </div>
+                                <span class="text-brand-950 font-medium break-keep-all">실제 사례 대처 능력 중심의 실무형 면접 대비</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pricing / Products Section (Asymmetrical Cards) -->
+    <section id="pricing" class="py-24 md:py-32 lg:py-40 bg-white border-t border-black/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-950 leading-tight tracking-tight break-keep-all mb-6">
+                    상황에 맞는 프로그램을<br>선택하세요
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                
+                <!-- Product 1: The Core Consulting (Large Left) -->
+                <div class="lg:col-span-7 flex flex-col reveal delay-100">
+                    <div class="flex-1 bg-brand-950 rounded-[2.5rem] p-10 md:p-14 text-white relative overflow-hidden flex flex-col shadow-2xl">
+                        <!-- BG elements -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[50px] transform translate-x-1/2 -translate-y-1/2"></div>
+                        
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 w-max mb-8 border border-white/10 text-brand-200 text-sm font-medium">
+                            <iconify-icon icon="solar:star-fall-bold-duotone"></iconify-icon>
+                            Most Popular
+                        </div>
+                        
+                        <h3 class="text-4xl font-bold mb-4">1:1 올인원 컨설팅 패키지</h3>
+                        <p class="text-brand-100/70 mb-10 text-lg break-keep-all leading-relaxed max-w-md">
+                            학교 선정부터 서류 작성, 모의 면접까지. 전문 컨설턴트가 합격의 그 순간까지 러닝메이트가 되어 밀착 케어합니다.
+                        </p>
+                        
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-2 mb-8">
+                                <span class="text-5xl font-bold font-display tracking-tight text-white">₩980,000</span>
+                                <span class="text-brand-100/50 font-medium">/ 전체 과정</span>
+                            </div>
+                            <button class="w-full group relative inline-flex items-center justify-center gap-4 bg-white text-brand-950 px-8 py-5 rounded-full text-lg font-bold overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-premium shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                                <span>무료 사전 상담 예약하기</span>
+                                <div class="w-8 h-8 rounded-full bg-brand-50 flex items-center justify-center relative z-10 transition-transform group-hover:translate-x-1">
+                                    <iconify-icon icon="solar:arrow-right-linear" class="text-brand-900"></iconify-icon>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products 2 & 3: Stacked Right -->
+                <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
+                    
+                    <!-- E-book -->
+                    <div class="flex-1 card-shell reveal delay-200">
+                        <div class="card-core p-8 md:p-10 flex flex-col justify-between h-full bg-gradient-to-b from-white to-gray-50/50">
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-950 mb-3 flex items-center gap-3">
+                                    <iconify-icon icon="solar:notebook-bold-duotone" class="text-brand-500"></iconify-icon>
+                                    합격 시크릿 전자책
+                                </h3>
+                                <p class="text-gray-600 break-keep-all leading-relaxed mb-6">스스로 준비하고 싶다면? 기출분석과 면접 답변 공식이 담긴 핵심 압축 요약집을 활용하세요.</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-auto pt-6 border-t border-gray-100">
+                                <span class="text-2xl font-bold font-display text-brand-950">₩49,000</span>
+                                <button class="px-6 py-3 rounded-full bg-gray-100 text-brand-950 font-medium hover:bg-gray-200 transition-colors text-sm">
+                                    미리보기 및 구매
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Study Group -->
+                    <div class="flex-1 card-shell reveal delay-300">
+                        <div class="card-core p-8 md:p-10 flex flex-col justify-between h-full bg-brand-50/50 border border-brand-100/50">
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-950 mb-3 flex items-center gap-3">
+                                    <iconify-icon icon="solar:chat-round-dots-bold-duotone" class="text-brand-500"></iconify-icon>
+                                    예비 원우 스터디방
+                                </h3>
+                                <p class="text-gray-600 break-keep-all leading-relaxed mb-6">합격생 멘토가 상주하며 최신 입시 동향과 면접 기출 복원 자료를 공유하는 커뮤니티입니다.</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-auto pt-6 border-t border-brand-100">
+                                <span class="text-xl font-bold text-brand-950">무료 참여</span>
+                                <button class="px-6 py-3 rounded-full bg-brand-100 text-brand-800 font-medium hover:bg-brand-200 transition-colors text-sm">
+                                    오픈카톡 입장
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Final CTA (Minimal Statement) -->
+    <section class="py-32 md:py-48 bg-surface relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+            <iconify-icon icon="solar:leaf-bold" class="text-[60rem] text-brand-900"></iconify-icon>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+            <h2 class="text-5xl md:text-7xl font-bold text-brand-950 tracking-tighter leading-none mb-10 break-keep-all">
+                내년 봄,<br>당신의 자리는<br>강의실입니다.
+            </h2>
+            <p class="text-xl text-gray-600 mb-12 break-keep-all">망설임은 합격만 늦출 뿐입니다. 지금 바로 효율적인 준비를 시작하세요.</p>
+            
+            <a href="#pricing" class="inline-flex items-center justify-center gap-4 bg-brand-950 text-white px-10 py-6 rounded-full text-xl font-bold hover:scale-[1.02] active:scale-[0.98] transition-premium shadow-[0_20px_40px_-15px_rgba(20,83,45,0.4)]">
+                1분 만에 상담 신청하기
+                <iconify-icon icon="solar:arrow-right-linear" class="text-2xl"></iconify-icon>
+            </a>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-6 h-6 rounded-full bg-brand-900 flex items-center justify-center text-white text-xs">
+                            <iconify-icon icon="solar:leaf-bold-duotone"></iconify-icon>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-brand-950">아카데미아</span>
+                    </div>
+                    <p class="text-gray-500 leading-relaxed max-w-sm break-keep-all">
+                        바쁜 현대인을 위한 가장 효율적이고 확실한 심리상담 특수대학원 입시 로드맵을 설계합니다.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-brand-950 mb-6 uppercase text-sm tracking-wider">Programs</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><a href="#" class="hover:text-brand-900 transition-colors">1:1 올인원 컨설팅</a></li>
+                        <li><a href="#" class="hover:text-brand-900 transition-colors">자소서 단기 첨삭</a></li>
+                        <li><a href="#" class="hover:text-brand-900 transition-colors">합격 전자책</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-brand-950 mb-6 uppercase text-sm tracking-wider">Contact</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><a href="#" class="hover:text-brand-900 transition-colors">카카오톡 채널 상담</a></li>
+                        <li><a href="#" class="hover:text-brand-900 transition-colors">hello@academia.co.kr</a></li>
+                        <li class="flex gap-4 mt-6">
+                            <a href="#" class="text-gray-400 hover:text-brand-900 text-xl transition-colors"><iconify-icon icon="solar:hashtag-square-bold-duotone"></iconify-icon></a>
+                            <a href="#" class="text-gray-400 hover:text-brand-900 text-xl transition-colors"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+                <p>&copy; 2024 Academia Consulting. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-brand-900 transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-brand-900 transition-colors">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer for Reveal Animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
